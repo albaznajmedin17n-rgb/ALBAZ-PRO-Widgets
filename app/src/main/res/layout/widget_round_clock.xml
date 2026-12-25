@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="2dp">
+
+    <!-- Dynamic frosted-glass dial + steel bezel + LIVE day number inside white square! -->
+    <ImageView
+        android:id="@+id/round_dial_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/widget_round_clock_name" />
+
+    <!-- Real live Android AnalogClock with custom Dauphine metallic hands -->
+    <AnalogClock
+        android:id="@+id/round_analog_clock"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:dial="@drawable/transparent_dial_640"
+        android:hand_hour="@drawable/hand_round_hour"
+        android:hand_minute="@drawable/hand_round_minute"
+        android:hand_second="@drawable/hand_round_second" />
+
+</FrameLayout>

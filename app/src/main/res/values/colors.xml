@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_deep">#070F1A</color>
+    <color name="bg_card">#102033</color>
+    <color name="accent_steel">#C8D2DE</color>
+    <color name="accent_ice">#67B8FF</color>
+    <color name="text_primary">#F4F7FB</color>
+    <color name="text_secondary">#9FB0C4</color>
+    <color name="ic_launcher_background">#0C192A</color>
+</resources>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="2dp">
+
+    <!-- Exact 1000x459 brushed-steel glass frame with jet-black clock dial & LIVE date square -->
+    <ImageView
+        android:id="@+id/combo_bg_img"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:contentDescription="@string/widget_combo_name" />
+
+    <!-- Overlay grid aligned pixel-proportionally to 1000x459 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:weightSum="1000"
+        android:baselineAligned="false">
+
+        <!-- Left margin to black clock outer rim (x=90/1000) -->
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="90"
+            android:src="@drawable/transparent_dial_640"
+            android:contentDescription="" />
+
+        <!-- Black clock square slot (x=90..398 -> width=308, center=244!) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="308"
+            android:orientation="vertical"
+            android:weightSum="459">
+
+            <!-- Top spacer (y=80/459) -->
+            <ImageView
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_weight="80"
+                android:src="@drawable/transparent_dial_640"
+                android:contentDescription="" />
+
+            <!-- Live AnalogClock (y=80..388 -> height=308, center=234!) -->
+            <AnalogClock
+                android:id="@+id/combo_analog_clock"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="308"
+                android:dial="@drawable/transparent_dial_640"
+                android:hand_hour="@drawable/hand_combo_hour"
+                android:hand_minute="@drawable/hand_combo_minute"
+                android:hand_second="@drawable/hand_combo_second" />
+
+            <!-- Bottom spacer (y=388..459 -> 71) -->
+            <ImageView
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_weight="71"
+                android:src="@drawable/transparent_dial_640"
+                android:contentDescription="" />
+        </LinearLayout>
+
+        <!-- Small gap between clock rim and weather text (x=398..424 -> 26) -->
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="26"
+            android:src="@drawable/transparent_dial_640"
+            android:contentDescription="" />
+
+        <!-- Right side info panel matching exact mockup:
+             [weather / Thursday]  [02] | [54]  [Twenty Five / December] -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="530"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:baselineAligned="false">
+
+            <!-- Weather + Day of Week (right-aligned) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.20"
+                android:orientation="vertical"
+                android:gravity="end"
+                android:paddingEnd="4dp">
+
+                <TextView
+                    android:id="@+id/combo_weather_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="scattered clouds"
+                    android:textColor="#F2F6FC"
+                    android:textSize="9.5sp"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:shadowColor="#B0000A16"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="3" />
+
+                <TextView
+                    android:id="@+id/combo_dow_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Friday"
+                    android:textColor="#DCE7F5"
+                    android:textSize="9.5sp"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:shadowColor="#B0000A16"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="3" />
+            </LinearLayout>
+
+            <!-- Live Hours (TextClock) -->
+            <TextClock
+                android:id="@+id/combo_hour_clock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:format12Hour="hh"
+                android:format24Hour="HH"
+                android:textColor="#FFFFFF"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:paddingStart="2dp"
+                android:paddingEnd="3dp"
+                android:shadowColor="#C0000A16"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="4" />
+
+            <!-- Crisp vertical white divider bar '|' -->
+            <ImageView
+                android:layout_width="2dp"
+                android:layout_height="30dp"
+                android:background="#E6FFFFFF"
+                android:contentDescription="" />
+
+            <!-- Live Minutes (TextClock) -->
+            <TextClock
+                android:id="@+id/combo_min_clock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:format12Hour="mm"
+                android:format24Hour="mm"
+                android:textColor="#FFFFFF"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:paddingStart="3dp"
+                android:paddingEnd="4dp"
+                android:shadowColor="#C0000A16"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="4" />
+
+            <!-- Day in Words + Month Name (left-aligned) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.05"
+                android:orientation="vertical"
+                android:gravity="start">
+
+                <TextView
+                    android:id="@+id/combo_day_words"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Twenty Five"
+                    android:textColor="#F2F6FC"
+                    android:textSize="9.5sp"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:shadowColor="#B0000A16"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="3" />
+
+                <TextView
+                    android:id="@+id/combo_month_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="December"
+                    android:textColor="#DCE7F5"
+                    android:textSize="9.5sp"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:shadowColor="#B0000A16"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="3" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Right inner bezel margin (x=954..1000 -> 46) -->
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="46"
+            android:src="@drawable/transparent_dial_640"
+            android:contentDescription="" />
+    </LinearLayout>
+
+</FrameLayout>

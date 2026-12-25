@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ALBAZ PRO</string>
+    <string name="widget_weather_name">ALBAZ PRO الطقس (2×2)</string>
+    <string name="widget_battery_name">ALBAZ PRO البطارية (2×2)</string>
+    <string name="widget_round_clock_name">ALBAZ PRO الساعة الدائرية (2×2)</string>
+    <string name="widget_combo_name">ALBAZ PRO الساعة والطقس (4×2)</string>
+    <string name="widget_signature_name">ALBAZ PRO الساعة الملكية (2×2)</string>
+    <string name="widget_weather_desc">إطار مربع زجاجي يعرض الطقس المباشر بدرجة بلور قابلة للتخصيص</string>
+    <string name="widget_battery_desc">إطار سباعي الأضلاع زجاجي يعرض نسبة شحن الهاتف ومؤشر سباعي حي</string>
+    <string name="widget_round_clock_desc">ساعة دائرية بعقارب حقيقية تتحرك مباشرة ومربع رقم اليوم الحالي</string>
+    <string name="widget_combo_desc">مستطيل زجاجي فاخر بحجم 4×2 يجمع الساعة والوقت والتاريخ والطقس</string>
+    <string name="widget_signature_desc">ساعة ALBAZ PRO الكلاسيكية المميزة بتصميم الشعار</string>
+</resources>
